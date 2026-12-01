@@ -136,6 +136,22 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:44px}
 .contact .btn.primary{color:var(--onAccent)}
 footer{background:var(--foot);border-top:1px solid rgba(255,255,255,.08);color:#9CA3AF;font-size:13px;padding:20px 0}
 
+/* 3D VIEWER */
+.viewer{position:relative;margin-top:28px;overflow:hidden;padding:0}
+.stage{position:relative;height:clamp(380px,58vw,600px);background:radial-gradient(120% 90% at 50% 10%,var(--surface),var(--bg));touch-action:pan-y}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:14px}
+.load .bar{width:min(260px,60%)}
+.hud{position:absolute;left:16px;top:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}
+.tools .seg{margin-top:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+.legend button i{width:10px;height:10px;border-radius:99px}
+.legend button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.sys-note{padding:0 20px 18px;font-size:14px;color:var(--muted);min-height:2.6em}
+
 /* MOTION */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
@@ -150,7 +166,7 @@ footer{background:var(--foot);border-top:1px solid rgba(255,255,255,.08);color:#
 <div style="display:flex;align-items:center;gap:10px">
 <ul class="links" id="links">
 <li><a href="#about">About</a></li>
-<li><a href="#solar">Projects</a></li>
+<li><a href="#model">Projects</a></li>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#events">Events</a></li>
 <li><a href="#skills">Skills</a></li>
@@ -209,9 +225,36 @@ footer{background:var(--foot);border-top:1px solid rgba(255,255,255,.08);color:#
 </div>
 </section>
 
-<section id="solar">
+<section id="model">
 <div class="wrap">
-<div class="eyebrow">Case study 01 · Concept stage</div>
+<div class="eyebrow">Case study 01 · CAD concept model</div>
+<h2>SKYFORGE X4, taken apart</h2>
+<p class="lead">A fully detailed quadcopter assembly with 823 individually modeled parts, from the carbon arms and motor windings to the bearings, fasteners, and wiring. Drag to rotate, spin up the rotors, or explode it to see how the subsystems fit together.</p>
+<div class="card viewer reveal">
+<div class="stage" id="stage">
+<div class="hud" id="hud" aria-hidden="true">SKYFORGE X4 · REV B</div>
+<div class="load" id="load"><span id="load-msg">3D model loads when you scroll here</span><span class="bar"><i id="load-bar" style="width:0;background:var(--accent)"></i></span></div>
+</div>
+<div class="tools">
+<div class="seg" role="group" aria-label="Model controls">
+<button id="btn-spin" aria-pressed="false">Spin up rotors</button>
+<button id="btn-explode" aria-pressed="false">Explode view</button>
+<button id="btn-reset">Reset view</button>
+</div>
+<div class="legend" role="group" aria-label="Highlight a subsystem" id="legend">
+<button data-sys="airframe" aria-pressed="false"><i style="background:#C8A84B"></i>Airframe (my lead)</button>
+<button data-sys="propulsion" aria-pressed="false"><i style="background:#F97316"></i>Propulsion &amp; power</button>
+<button data-sys="avionics" aria-pressed="false"><i style="background:#38BDF8"></i>Avionics &amp; sensors</button>
+</div>
+</div>
+<p class="sys-note" id="sys-note" aria-live="polite">Pick a subsystem to highlight it.</p>
+</div>
+</div>
+</section>
+
+<section id="solar" class="band">
+<div class="wrap">
+<div class="eyebrow">Case study 02 · Concept stage</div>
 <h2>Can an aircraft fly longer on sunlight?</h2>
 <p class="lead">I led the airframe on a four-person drone team. Our core question: does a solar panel give back more energy than it costs to carry? The answer depends on the aircraft. Try it.</p>
 <div class="card calc reveal">
@@ -258,7 +301,7 @@ footer{background:var(--foot);border-top:1px solid rgba(255,255,255,.08);color:#
 </div>
 </section>
 
-<section id="experience" class="band">
+<section id="experience">
 <div class="wrap">
 <div class="eyebrow">Experience</div>
 <h2>Leadership and work</h2>
@@ -275,7 +318,7 @@ footer{background:var(--foot);border-top:1px solid rgba(255,255,255,.08);color:#
 </div>
 </section>
 
-<section id="events">
+<section id="events" class="band">
 <div class="wrap">
 <div class="eyebrow">Events &amp; conferences</div>
 <h2>Rooms I've led, and rooms I've learned in</h2>
@@ -288,7 +331,7 @@ footer{background:var(--foot);border-top:1px solid rgba(255,255,255,.08);color:#
 </div>
 </section>
 
-<section id="education" class="band">
+<section id="education">
 <div class="wrap">
 <div class="eyebrow">Education</div>
 <h2>Old Dominion University</h2>
@@ -298,7 +341,7 @@ footer{background:var(--foot);border-top:1px solid rgba(255,255,255,.08);color:#
 </div>
 </section>
 
-<section id="skills">
+<section id="skills" class="band">
 <div class="wrap">
 <div class="eyebrow">Skills</div>
 <h2>Current stack</h2>
@@ -380,6 +423,162 @@ seg('craft','craft',false);seg('grade','grade',true);
 $('size').addEventListener('input',function(e){state.size=Number(e.target.value);calc();});
 calc();
 })();
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+{
+const stage=document.getElementById('stage'),loadMsg=document.getElementById('load-msg'),loadBar=document.getElementById('load-bar'),loadBox=document.getElementById('load');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let started=false;
+const start=()=>{if(started)return;started=true;init().catch(e=>{loadMsg.textContent='3D view could not load on this device.';console.error(e);});};
+if('IntersectionObserver' in window){const lo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lo.disconnect();start();}},{rootMargin:'300px'});lo.observe(stage);}else start();
+
+async function init(){
+  loadMsg.textContent='Loading 3D model…';
+  const THREE=await import('three');
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js');
+
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  stage.prepend(renderer.domElement);
+  renderer.domElement.setAttribute('aria-label','Interactive 3D model of the SKYFORGE X4 quadcopter. Drag to rotate.');
+  renderer.domElement.setAttribute('role','img');
+
+  const scene=new THREE.Scene();
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(32,1,0.01,20);
+  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(1.2,2.2,1.4);key.castShadow=true;
+  key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-.8,right:.8,top:.8,bottom:-.8,near:.1,far:6});key.shadow.bias=-0.0004;key.shadow.radius=4;
+  scene.add(key,new THREE.HemisphereLight(0xdfe8ff,0x1a1a1a,0.35));
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.ShadowMaterial({opacity:0.32}));
+  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+  const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+  const gltf=await loader.loadAsync('skyforge-x4.glb',e=>{if(e.total){const p=e.loaded/e.total;loadBar.style.width=(p*100)+'%';loadMsg.textContent='Loading 3D model… '+Math.round(p*100)+'%';}});
+  const model=gltf.scene;scene.add(model);
+  model.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
+  ground.position.y=box.min.y-0.001;
+
+  /* realistic materials by part name */
+  const rules=[
+    [/window|lens_inner|radome|diffuser|optical|Multi_coated|lens\b/i,c=>new THREE.MeshPhysicalMaterial({color:c,metalness:0,roughness:.05,transmission:.6,thickness:.004,transparent:true,opacity:.55,clearcoat:1})],
+    [/Copper_winding/i,()=>new THREE.MeshStandardMaterial({color:0xb87333,metalness:1,roughness:.32})],
+    [/gold/i,()=>new THREE.MeshStandardMaterial({color:0xd4af37,metalness:1,roughness:.25})],
+    [/rubber|grommet|gland|dust_cap|harness|cable|conductor|Phase_lead|foot\b|Flexible/i,c=>new THREE.MeshStandardMaterial({color:c,metalness:0,roughness:.85})],
+    [/boom|weave|base_plate|stiffener|perimeter_rail|Main_lower_fuselage_tray/i,c=>new THREE.MeshPhysicalMaterial({color:c,metalness:.15,roughness:.42,clearcoat:1,clearcoatRoughness:.18})],
+    [/airfoil_blade/i,c=>new THREE.MeshPhysicalMaterial({color:c,metalness:0,roughness:.38,clearcoat:.5})],
+    [/screw|bolt|washer|nut|shaft|bearing|race|busbar|fin\b|fin_|hub|clamp|insert|lug|contact|pin|fastener|retainer|adapter|spacer|flange|heat_spreader|lamination|stator|magnet|rotor_bell|Rotor_bell|endbell|carrier|rail|stop|block|riser/i,c=>new THREE.MeshStandardMaterial({color:c,metalness:1,roughness:.3})],
+    [/PCB|IC_package|module|BMS/i,c=>new THREE.MeshStandardMaterial({color:c,metalness:.1,roughness:.6})]
+  ];
+  const meshes=[];
+  model.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;
+    const name=(o.parent&&o.parent.name)+' '+o.name,c=o.material.color.clone();
+    let m=null;for(const [re,f] of rules){if(re.test(name)){m=f(c);break;}}
+    o.material=m||new THREE.MeshPhysicalMaterial({color:c,metalness:.05,roughness:.48,clearcoat:.45,clearcoatRoughness:.3});
+    o.userData.base=o.material.emissive?o.material.emissive.clone():null;meshes.push(o);});
+
+  /* parts = direct children of the root assembly node */
+  const root=model.children.length===1?model.children[0]:model;
+  const parts=[...root.children];
+  const nm=p=>p.name||'';
+
+  /* subsystems */
+  const sysOf=n=>/^(MTR|Motor_|Propeller|PWR__|Power_|ESC|BAT)/.test(n)?'propulsion':/^(Avionics|PCB|Flight_controller|IMU|CAM|Camera|Downward|Forward|.*GNSS|Side_status|Side_marker|.*status_light)/.test(n)?'avionics':'airframe';
+  const notes={airframe:'Airframe: the chassis, carbon arms, fuselage shell, and landing gear. This is the workstream I led on our team.',propulsion:'Propulsion and power: motors, propellers, speed controllers, wiring, and the battery pack.',avionics:'Avionics and sensors: flight controller, IMU, GNSS, obstacle sensors, and the stabilized camera gimbal. The flight software runs here.'};
+
+  /* explode directions */
+  const explodeOf=(n,c)=>{const r=new THREE.Vector3(c.x-center.x,0,c.z-center.z);const rl=r.length();if(rl>1e-4)r.divideScalar(rl);const up=new THREE.Vector3(0,1,0);
+    const v=(a,b)=>r.clone().multiplyScalar(a*.7).add(up.clone().multiplyScalar(b*.7));
+    if(/Propeller/.test(n))return v(.2,.2);
+    if(/^(MTR|Motor_)/.test(n))return v(.2,.07);
+    if(/^(ARM|Arm_|PWR__ARM)/.test(n))return v(.1,.0);
+    if(/Upper_fuselage|Top_service_hatch|Service_hatch|spine_fairing|GNSS|Hatch_fastener|Upper_shell|SKYFORGE|Top_position/.test(n))return v(0,.34);
+    if(/^(Avionics|PCB|Flight_controller|IMU)|Avionics_equipment|Avionics_standoff/.test(n))return v(0,.2);
+    if(/^(Power_|PWR__|ESC)/.test(n))return v(.03,.11);
+    if(/^BAT/.test(n))return v(0,-.22).add(new THREE.Vector3(0,0,-.08));
+    if(/^(CAM|Camera)/.test(n))return v(.1,-.2);
+    if(/Landing|Skid/.test(n))return v(.05,-.3);
+    if(/Side_panel|side_service_panel|Fuselage_side|Side_/.test(n))return v(.16,.02);
+    if(/Front|keel|bumper|Rear|Aft|Forward|Downward/.test(n))return v(.13,-.02);
+    return v(.03,0);};
+  const info=parts.map(p=>{const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3());return {p,home:p.position.clone(),dir:explodeOf(nm(p),c),sys:sysOf(nm(p))};});
+
+  /* rotors: group spinning parts around each motor shaft */
+  const rotors=[];
+  for(let k=1;k<=4;k++){
+    const shaft=parts.find(p=>new RegExp('^MTR'+k+'__.*Motor_shaft').test(nm(p)));if(!shaft)continue;
+    const spinRe=new RegExp('^(Propeller_'+k+'_|MTR'+k+'__.*(Rotor_bell|Rotor_magnet|Motor_shaft|Propeller_adapter|Propeller_retaining_nut|Shaft_spacer|inner_race))');
+    const pivot=new THREE.Group();pivot.position.set(shaft.position.x,0,shaft.position.z);root.add(pivot);pivot.updateMatrixWorld();
+    const spinning=parts.filter(p=>spinRe.test(nm(p)));spinning.forEach(p=>pivot.attach(p));
+    const lifts=spinning.filter(p=>/^Propeller/.test(nm(p))).map(p=>({p,h:p.position.clone()}));
+    const blades=[];pivot.traverse(o=>{if(o.isMesh&&/airfoil_blade|tip_safety/.test((o.parent&&o.parent.name)+o.name)){o.material=o.material.clone();o.material.transparent=true;blades.push(o);}});
+    const bb=new THREE.Box3();spinning.filter(p=>/Propeller/.test(nm(p))).forEach(p=>bb.expandByObject(p));
+    const rad=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2;
+    const disc=new THREE.Mesh(new THREE.RingGeometry(rad*.12,rad,64),new THREE.MeshBasicMaterial({color:0x9aa7b8,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+    disc.rotation.x=-Math.PI/2;disc.position.y=(bb.min.y+bb.max.y)/2;pivot.add(disc);
+    const rinfo=info.find(i=>i.p===shaft);
+    rotors.push({pivot,blades,disc,lifts,dir:k%2?1:-1,home:pivot.position.clone(),edir:rinfo?rinfo.dir.clone():new THREE.Vector3()});
+    info.forEach(i=>{if(spinning.includes(i.p)){i.inRotor=true;}});
+  }
+
+  /* camera framing */
+  const dist=size.length()*1.35;
+  const home=new THREE.Vector3(center.x+dist*.62,center.y+dist*.42,center.z+dist*.68);
+  camera.position.copy(home);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.target.copy(center);controls.enableDamping=true;controls.enablePan=false;controls.enableZoom=false;
+  controls.minDistance=dist*.45;controls.maxDistance=dist*1.8;controls.maxPolarAngle=Math.PI*.55;
+  controls.autoRotate=!reduce;controls.autoRotateSpeed=.6;
+  controls.addEventListener('start',()=>{controls.autoRotate=false;});
+
+  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+  new ResizeObserver(resize).observe(stage);resize();
+  loadBox.remove();
+
+  /* state + controls */
+  let spinTarget=0,spin=0,exTarget=0,ex=0,hi=null;
+  const btnSpin=document.getElementById('btn-spin'),btnEx=document.getElementById('btn-explode');
+  btnSpin.onclick=()=>{spinTarget=spinTarget?0:1;btnSpin.setAttribute('aria-pressed',!!spinTarget);btnSpin.textContent=spinTarget?'Spin down':'Spin up rotors';};
+  btnEx.onclick=()=>{exTarget=exTarget?0:1;btnEx.setAttribute('aria-pressed',!!exTarget);btnEx.textContent=exTarget?'Reassemble':'Explode view';};
+  document.getElementById('btn-reset').onclick=()=>{camera.position.copy(home);controls.target.copy(center);exTarget=0;btnEx.setAttribute('aria-pressed','false');btnEx.textContent='Explode view';};
+  const colors={airframe:0xC8A84B,propulsion:0xF97316,avionics:0x38BDF8};
+  const legend=document.getElementById('legend'),note=document.getElementById('sys-note');
+  legend.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.sys;hi=hi===s?null:s;
+    legend.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sys===hi));
+    note.textContent=hi?notes[hi]:'Pick a subsystem to highlight it.';applyHi();});
+  function applyHi(){info.forEach(i=>i.p.traverse(o=>{if(!o.isMesh||!o.material.emissive)return;
+    if(!o.userData.own){o.material=o.material.clone();o.userData.own=true;}
+    const on=hi&&i.sys===hi,dim=hi&&i.sys!==hi;
+    o.material.emissive.setHex(on?colors[hi]:0x000000);o.material.emissiveIntensity=on?.35:0;
+    if(!/airfoil_blade|tip_safety/.test((o.parent&&o.parent.name)+o.name)){o.material.transparent=!!dim||o.material.opacity<1&&o.material.transmission>0;o.material.opacity=dim?.18:(o.material.transmission>0?.55:1);o.material.depthWrite=!dim;}
+  }));}
+
+  let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(stage);
+  const clock=new THREE.Clock();
+  renderer.setAnimationLoop(()=>{
+    if(!visible)return;
+    const dt=Math.min(clock.getDelta(),.05);
+    spin+=(spinTarget-spin)*Math.min(1,dt*(spinTarget?1.4:0.9));
+    ex+=(exTarget-ex)*Math.min(1,dt*3.2);
+    const e=ex*ex*(3-2*ex);
+    info.forEach(i=>{if(!i.inRotor)i.p.position.copy(i.home).addScaledVector(i.dir,e);});
+    rotors.forEach(r=>{r.pivot.position.copy(r.home).addScaledVector(r.edir,e);
+      r.pivot.rotation.y+=r.dir*spin*dt*(reduce?6:48);r.lifts.forEach(l=>{l.p.position.set(l.h.x,l.h.y+.1*e,l.h.z);});
+      const blur=Math.max(0,(spin-.35)/.65);r.disc.material.opacity=blur*.28;r.blades.forEach(b=>{b.material.opacity=1-blur*.75;});});
+    const z=Math.min(1,camera.aspect/1.3)/(1+.32*e);if(Math.abs(camera.zoom-z)>1e-4){camera.zoom=z;camera.updateProjectionMatrix();}
+    controls.update();renderer.render(scene,camera);
+  });
+}
+}
 </script>
 </body>
 </html>
